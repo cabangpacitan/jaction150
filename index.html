@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Aktivitas Funding Officer & CS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.14), transparent 42%),
+                        radial-gradient(circle at 14% 92%, rgba(16, 185, 129, 0.12), transparent 46%),
+                        linear-gradient(135deg, #111110 0%, #171816 55%, #121514 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+        .text-navy-900 { color: #ffffff; }
+        .bg-navy-900 { background-color: #1f201d; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .theme-surface {
+            background: rgba(24, 25, 23, 0.88);
+            backdrop-filter: blur(14px);
+            border-color: rgba(212, 175, 55, 0.24);
+            box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.8);
+        }
+        .theme-header {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(110deg, #161614 0%, #23221e 55%, #1b1a16 100%);
+            backdrop-filter: blur(14px);
+            border-color: rgba(212, 175, 55, 0.35);
+            box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.9);
+        }
+        .theme-header::after {
+            content: "";
+            position: absolute;
+            right: -12px;
+            bottom: -14px;
+            width: 240px;
+            height: 86px;
+            pointer-events: none;
+            opacity: 0.24;
+            background-repeat: no-repeat;
+            background-position: right bottom;
+            background-size: contain;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 95'%3E%3Cpath d='M10 92 C95 76, 178 46, 250 4 C236 32, 214 52, 184 64 Z' fill='%23eab308'/%3E%3Cpath d='M10 92 C112 78, 194 58, 258 32 C238 54, 208 69, 172 78 Z' fill='%23ca8a04'/%3E%3Cpath d='M10 92 C125 84, 202 74, 258 58 C232 74, 196 84, 152 90 Z' fill='%23854d0e'/%3E%3C/svg%3E");
+        }
+        .theme-input {
+            background-color: rgba(18, 19, 17, 0.94);
+            border-color: rgba(212, 175, 55, 0.3);
+            color: #f8fafc;
+        }
+        .text-navy-900 { color: #ffffff; }
+        .bg-navy-900 { background-color: #102622; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .theme-surface {
+            background: rgba(11, 24, 26, 0.86);
+            backdrop-filter: blur(14px);
+            border-color: rgba(234, 179, 8, 0.22);
+            box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.75);
+        }
+        .theme-header {
+            background: linear-gradient(180deg, rgba(6, 15, 16, 0.97) 0%, rgba(8, 22, 22, 0.95) 100%);
+            backdrop-filter: blur(14px);
+            border-color: rgba(234, 179, 8, 0.26);
+            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.85);
+        }
+        .theme-input {
+            background-color: rgba(6, 15, 17, 0.92);
+            border-color: rgba(148, 163, 184, 0.35);
+            color: #f8fafc;
+        }
+        .theme-input:focus {
+            outline: none;
+            border-color: #eab308;
+            box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
+        }
+        .theme-input::placeholder { color: rgba(148, 163, 184, 0.75); }
+
+        /* Login Area J-ACTION */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            overflow-y: auto;
+            background: radial-gradient(circle at 82% 18%, rgba(234, 179, 8, 0.2), transparent 44%),
+                        radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.22), transparent 50%),
+                        linear-gradient(140deg, #0b1917 0%, #102622 50%, #161512 100%);
+        }
+        .login-overlay::after {
+            content: "";
+            position: fixed;
+            right: -28px;
+            bottom: -26px;
+            width: 440px;
+            height: 170px;
+            pointer-events: none;
+            opacity: 0.22;
+            background-repeat: no-repeat;
+            background-position: right bottom;
+            background-size: contain;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 95'%3E%3Cpath d='M10 92 C95 76, 178 46, 250 4 C236 32, 214 52, 184 64 Z' fill='%23eab308'/%3E%3Cpath d='M10 92 C112 78, 194 58, 258 32 C238 54, 208 69, 172 78 Z' fill='%23ca8a04'/%3E%3Cpath d='M10 92 C125 84, 202 74, 258 58 C232 74, 196 84, 152 90 Z' fill='%23854d0e'/%3E%3C/svg%3E");
+        }
+        .login-field-box {
+            background: rgba(12, 26, 24, 0.78);
+            border: 1px solid rgba(234, 179, 8, 0.35);
+            backdrop-filter: blur(12px);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .login-field-box:focus-within {
+            border-color: #facc15;
+            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22);
+        }
+
+        /* Penyesuaian ekstra untuk layar HP */
+        @media (max-width: 640px) {
+            html, body {
+                overflow-x: hidden;
+                max-width: 100vw;
+            }
+            .theme-header::after {
+                width: 130px;
+                height: 52px;
+                opacity: 0.16;
+            }
+            .login-overlay::after {
+                width: 240px;
+                height: 96px;
+                opacity: 0.16;
+            }
+            .chart-box-main {
+                height: 14rem;
+            }
+            .chart-box-daily {
+                height: 12.5rem;
+            }
+            .sticky-col-mobile {
+                position: static !important;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print,
+            #target-modal,
+            #toast,
+            #login-overlay {
+                display: none !important;
+            }
+            .theme-header {
+                position: static !important;
+                background: #161614 !important;
+                color: #ffffff !important;
+            }
+            .theme-surface {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border-color: #cbd5e1 !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+            .tab-panel {
+                display: block !important;
+                margin-bottom: 18px;
+            }
+            .theme-surface h2,
+            .theme-surface td,
+            .theme-surface th,
+            .theme-surface p {
+                color: #0f172a !important;
+            }
+            .theme-surface thead tr {
+                background: #f1f5f9 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Login Area J-ACTION -->
+    <div id="login-overlay" class="login-overlay flex items-center justify-center px-4 py-10">
+        <div class="relative z-10 w-full max-w-md space-y-6">
+            <div class="flex flex-col items-center text-center">
+                <div class="w-16 h-16 rounded-2xl bg-stone-950/95 border border-amber-400/60 flex items-center justify-center shadow-2xl shadow-black/60 mb-4">
+                    <svg class="w-10 h-10" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo J-ACTION">
+                        <path d="M6 42 C24 34, 42 20, 58 5 C53 18, 45 26, 35 32 Z" fill="#facc15"/>
+                        <path d="M6 42 C28 36, 46 27, 60 17 C53 28, 44 35, 32 39 Z" fill="#eab308"/>
+                        <path d="M6 42 C31 40, 48 35, 59 29 C50 37, 39 41, 26 43 Z" fill="#a16207"/>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-wide leading-none">
+                    <span class="text-white">J</span><span class="text-amber-400">-ACTION</span>
+                </h1>
+                <p class="text-xs font-semibold tracking-wider uppercase text-amber-300/85 mt-2">
+                    Dashboard Aktivitas FO &amp; CS · Version 1
+                </p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3.5">
+                <div class="login-field-box rounded-xl px-4 py-3 flex items-center gap-3">
+                    <i data-lucide="user" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                    <span class="h-5 w-px bg-amber-400/30"></span>
+                    <input id="login-username" type="text" required autocomplete="username" placeholder="Username" class="w-full bg-transparent text-sm text-white placeholder:text-slate-300/65 focus:outline-none">
+                </div>
+
+                <div class="login-field-box rounded-xl px-4 py-3 flex items-center gap-3">
+                    <i data-lucide="lock" class="w-4 h-4 text-amber-300 shrink-0"></i>
+                    <span class="h-5 w-px bg-amber-400/30"></span>
+                    <input id="login-password" type="password" required autocomplete="current-password" placeholder="Password" class="w-full bg-transparent text-sm text-white placeholder:text-slate-300/65 focus:outline-none">
+                    <button type="button" onclick="toggleLoginPassword()" class="text-xs font-semibold text-amber-300 hover:text-amber-200 shrink-0">
+                        <span id="login-password-label">Lihat</span>
+                    </button>
+                </div>
+
+                <p id="login-error" class="hidden text-xs font-semibold text-rose-300 bg-rose-950/60 border border-rose-400/40 rounded-lg px-3 py-2"></p>
+
+                <button type="submit" class="w-full rounded-xl bg-gradient-to-r from-emerald-400 to-amber-300 hover:from-emerald-300 hover:to-amber-200 text-stone-950 font-extrabold text-sm py-3.5 tracking-wider uppercase shadow-xl shadow-black/40 transition">
+                    LOGIN
+                </button>
+
+                <div class="flex items-center justify-between text-xs pt-1 px-1">
+                    <label class="inline-flex items-center gap-2 text-slate-200 cursor-pointer select-none">
+                        <input id="login-remember" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-400">
+                        <span>Remember me</span>
+                    </label>
+                    <button type="button" onclick="handleForgotPassword()" class="text-slate-200 hover:text-amber-300 italic underline-offset-2 hover:underline">
+                        Forgot Password?
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center text-[11px] text-slate-300/75 bg-slate-950/50 border border-amber-400/20 rounded-xl px-3.5 py-2.5">
+                Demo akses: <span class="text-amber-300 font-semibold">admin</span> / <span class="text-amber-300 font-semibold">jaction2026</span> (atau <span class="text-amber-300 font-semibold">fo.punung</span> / <span class="text-amber-300 font-semibold">1234</span>)
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="theme-header border-b sticky top-0 z-30">
+        <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-stone-950/90 border border-amber-400/50 flex items-center justify-center shadow-lg shadow-black/50 shrink-0">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Sayap Emas J-ACTION">
+                        <path d="M6 42 C24 34, 42 20, 58 5 C53 18, 45 26, 35 32 Z" fill="#facc15"/>
+                        <path d="M6 42 C28 36, 46 27, 60 17 C53 28, 44 35, 32 39 Z" fill="#eab308"/>
+                        <path d="M6 42 C31 40, 48 35, 59 29 C50 37, 39 41, 26 43 Z" fill="#a16207"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                        <span class="text-lg sm:text-2xl font-extrabold tracking-wide leading-none">
+                            <span class="text-white">J</span><span class="text-amber-400">-ACTION</span>
+                        </span>
+                        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-300/90 sm:border-l sm:border-amber-400/35 sm:pl-2.5">
+                            Dashboard Aktivitas FO &amp; CS
+                        </span>
+                    </div>
+                    <p class="hidden sm:block text-xs text-slate-300/80 mt-1">Monitoring Target Unit, Pencapaian Harian, MtM &amp; YoY</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 w-full sm:w-auto no-print">
+                <select id="filter-unit" onchange="applyGlobalFilters()" class="flex-1 sm:flex-initial rounded-lg theme-input border px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold">
+                    <option value="Capem Punung" selected>Capem Punung</option>
+                </select>
+
+                <button type="button" onclick="openTargetModal()" class="rounded-lg bg-gradient-to-r from-amber-400 to-yellow-300 hover:from-amber-300 hover:to-yellow-200 text-stone-950 px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 shadow-md shadow-black/50 transition">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                    <span>Edit Target</span>
+                </button>
+                <button type="button" onclick="logoutUser()" class="rounded-lg bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-400/40 px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition" title="Keluar dari Dashboard">
+                    <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    <span id="header-user-badge">Keluar</span>
+                </button>
+            </div>
+        </div>
+        <!-- Tabs -->
+        <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 flex gap-1 sm:gap-1.5 overflow-x-auto border-t border-amber-400/20 no-print">
+            <button type="button" data-tab="kpi" onclick="switchTab('kpi')" class="tab-btn px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-bold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap">Ringkasan KPI</button>
+            <button type="button" data-tab="input" onclick="switchTab('input')" class="tab-btn px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-semibold border-b-2 border-transparent text-slate-300/80 hover:text-amber-200 whitespace-nowrap">Input Aktivitas Harian</button>
+            <button type="button" data-tab="mtoyoy" onclick="switchTab('mtoyoy')" class="tab-btn px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-semibold border-b-2 border-transparent text-slate-300/80 hover:text-amber-200 whitespace-nowrap">Target MtM & YoY</button>
+            <button type="button" data-tab="daily" onclick="switchTab('daily')" class="tab-btn px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-semibold border-b-2 border-transparent text-slate-300/80 hover:text-amber-200 whitespace-nowrap">Monitoring Harian</button>
+            <button type="button" data-tab="history" onclick="switchTab('history')" class="tab-btn px-3 sm:px-4 py-2.5 text-[11px] sm:text-xs font-semibold border-b-2 border-transparent text-slate-300/80 hover:text-amber-200 whitespace-nowrap">Riwayat Aktivitas</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex-1 space-y-5 sm:space-y-6">
+        <!-- TAB 1: KPI -->
+        <section id="tab-kpi" class="tab-panel space-y-5 sm:space-y-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="summary-cards"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div class="lg:col-span-2 theme-surface rounded-2xl border p-4 sm:p-5">
+                    <h2 class="text-sm font-bold text-white mb-1">Perbandingan Target vs Realisasi (%)</h2>
+                    <p class="text-xs text-slate-300/75 mb-4">Persentase pencapaian bulanan seluruh produk</p>
+                    <div class="chart-box-main h-72"><canvas id="chartTargetVsRealisasi"></canvas></div>
+                </div>
+                <div class="theme-surface rounded-2xl border p-4 sm:p-5">
+                    <h2 class="text-sm font-bold text-white mb-1">Komposisi Kontribusi FO & CS</h2>
+                    <p class="text-xs text-slate-300/75 mb-4">Berdasarkan jumlah aktivitas tercatat</p>
+                    <div class="chart-box-main h-72"><canvas id="chartFoCs"></canvas></div>
+                </div>
+            </div>
+
+            <div class="theme-surface rounded-2xl border p-4 sm:p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Grafik Perpotongan Garis: Aktivitas Harian vs Target</h2>
+                        <p class="text-xs text-slate-300/75">Kurva kumulatif harian Desember 2026</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+                        <select id="combo-role" onchange="populateComboOfficers(); renderDashboardCharts();" class="flex-1 sm:flex-initial rounded-lg theme-input border px-2.5 py-1.5 text-xs">
+                            <option value="ALL">Semua Peran</option>
+                            <option value="FO">Funding Officer (FO)</option>
+                            <option value="CS">Customer Service (CS)</option>
+                        </select>
+                        <select id="combo-officer" onchange="renderDashboardCharts();" class="flex-1 sm:flex-initial rounded-lg theme-input border px-2.5 py-1.5 text-xs"></select>
+                    </div>
+                </div>
+                <div class="chart-box-main h-72"><canvas id="chartComboAktivitas"></canvas></div>
+            </div>
+
+            <div class="theme-surface rounded-2xl border p-4 sm:p-5">
+                <h2 class="text-sm font-bold text-white mb-3">Ringkasan Target (6 Kolom)</h2>
+                <p class="text-xs text-slate-300/75 mb-3">Pencapaian Bulan Berjalan merupakan jumlah total pencapaian FO &amp; CS (keseluruhan unit).</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900/90 text-amber-200 border-b border-slate-500/25">
+                                <th class="py-2.5 px-3">Produk</th>
+                                <th class="py-2.5 px-3 text-right">Target Bulanan</th>
+                                <th class="py-2.5 px-3 text-right">Pencapaian Bulan Berjalan (FO + CS)</th>
+                                <th class="py-2.5 px-3 text-right">% thd Target Bulanan</th>
+                                <th class="py-2.5 px-3 text-right">Target Tahunan</th>
+                                <th class="py-2.5 px-3 text-right">% thd Target Tahunan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mini-mtoyoy-tbody" class="divide-y divide-slate-500/15 tabular-nums text-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="theme-surface rounded-2xl border p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Aktivitas atas Target FO / CS</h2>
+                        <p class="text-xs text-slate-300/75">Perbandingan aktivitas tercatat terhadap target alokasi per petugas (FO &amp; CS)</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="fo-cs-role-filter" onchange="renderFoCsTargetTable()" class="rounded-lg theme-input border px-3 py-1.5 text-xs font-semibold">
+                            <option value="ALL">Semua (FO &amp; CS)</option>
+                            <option value="FO">Funding Officer (FO)</option>
+                            <option value="CS">Customer Service (CS)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900/90 text-amber-200 border-b border-slate-500/25">
+                                <th class="py-2.5 px-3">Petugas</th>
+                                <th class="py-2.5 px-3">Peran</th>
+                                <th class="py-2.5 px-3">Produk</th>
+                                <th class="py-2.5 px-3 text-right">Aktivitas Tercatat</th>
+                                <th class="py-2.5 px-3 text-right">Target FO/CS</th>
+                                <th class="py-2.5 px-3 text-right">% Capaian</th>
+                                <th class="py-2.5 px-3 text-right">Sisa / Selisih</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fo-cs-target-tbody" class="divide-y divide-slate-500/15 tabular-nums text-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: INPUT -->
+        <section id="tab-input" class="tab-panel hidden">
+            <div class="theme-surface rounded-2xl border p-6 max-w-3xl">
+                <h2 class="text-base font-bold text-white mb-4">Input Aktivitas Harian</h2>
+                <form onsubmit="addActivity(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div>
+                        <label class="block font-semibold text-slate-200 mb-1">Tanggal</label>
+                        <input id="act-date" type="date" value="2026-12-23" required class="w-full rounded-lg theme-input border px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-200 mb-1">Nama Petugas</label>
+                        <select id="act-officer" onchange="syncOfficerMeta()" required class="w-full rounded-lg theme-input border px-3 py-2"></select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-200 mb-1">Peran</label>
+                        <select id="act-role" class="w-full rounded-lg theme-input border px-3 py-2">
+                            <option value="FO">Funding Officer (FO)</option>
+                            <option value="CS">Customer Service (CS)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-200 mb-1">Unit Kerja</label>
+                        <select id="act-unit" class="w-full rounded-lg theme-input border px-3 py-2">
+                            <option value="Capem Punung" selected>Capem Punung</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-200 mb-1">Produk</label>
+                        <select id="act-product" class="w-full rounded-lg theme-input border px-3 py-2"></select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-200 mb-1">Status</label>
+                        <select id="act-status" class="w-full rounded-lg theme-input border px-3 py-2">
+                            <option value="Closing">Closing</option>
+                            <option value="Follow-up">Follow-up</option>
+                            <option value="Prospek">Prospek</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block font-semibold text-slate-200 mb-1">Nilai / Nominal / Jumlah</label>
+                        <input id="act-amount" type="number" step="any" min="0" required placeholder="Contoh: 100000000" class="w-full rounded-lg theme-input border px-3 py-2">
+                    </div>
+                    <div class="sm:col-span-2 flex justify-end">
+                        <button type="submit" class="rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 px-5 py-2.5 font-bold">Simpan Aktivitas</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB 3: MTM & YOY -->
+        <section id="tab-mtoyoy" class="tab-panel hidden">
+            <div class="theme-surface rounded-2xl border p-5">
+                <h2 class="text-sm font-bold text-white mb-1">Analisis Target MtM & YoY (6 Kolom)</h2>
+                <p class="text-xs text-slate-300/75 mb-3">Isi pencapaian adalah keseluruhan (jumlah total pencapaian FO dan CS) pada unit aktif.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900/90 text-amber-200 border-b border-slate-500/25">
+                                <th class="py-2.5 px-3">Produk</th>
+                                <th class="py-2.5 px-3 text-right">Target Bulanan</th>
+                                <th class="py-2.5 px-3 text-right">Pencapaian Bulan Berjalan (FO + CS)</th>
+                                <th class="py-2.5 px-3 text-right">% thd Target Bulanan</th>
+                                <th class="py-2.5 px-3 text-right">Target Tahunan</th>
+                                <th class="py-2.5 px-3 text-right">% thd Target Tahunan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mtoyoy-tbody" class="divide-y divide-slate-500/15 tabular-nums text-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3B: MONITORING HARIAN -->
+        <section id="tab-daily" class="tab-panel hidden space-y-6">
+            <div class="theme-surface rounded-2xl border p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-white">Monitoring Aktivitas Harian</h2>
+                        <p class="text-xs text-slate-300/75">Pantau realisasi harian per produk &amp; petugas (FO/CS) terhadap target harian (Target Bulanan ÷ 22 hari kerja)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <input id="daily-monitor-date" type="date" value="2026-12-23" onchange="renderDailyMonitoring(getFilteredActivities())" class="rounded-lg theme-input border px-3 py-1.5 text-xs font-semibold">
+                        <select id="daily-monitor-role" onchange="renderDailyMonitoring(getFilteredActivities())" class="rounded-lg theme-input border px-3 py-1.5 text-xs font-semibold">
+                            <option value="ALL">Semua Peran</option>
+                            <option value="FO">Funding Officer (FO)</option>
+                            <option value="CS">Customer Service (CS)</option>
+                        </select>
+                        <button type="button" onclick="exportDailyMonitoringCSV()" class="rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 px-3 py-1.5 text-xs font-bold">Export Harian (.csv)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-5" id="daily-summary-cards"></div>
+
+                <div class="chart-box-daily h-64 mb-6">
+                    <canvas id="chartDailyMonitoring"></canvas>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2.5">Pencapaian Harian per Produk</h3>
+                        <div class="overflow-x-auto border border-slate-500/20 rounded-xl">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-900/90 text-amber-200 border-b border-slate-500/25">
+                                        <th class="py-2 px-3">Produk</th>
+                                        <th class="py-2 px-3 text-right">Target / Hari</th>
+                                        <th class="py-2 px-3 text-right">Realisasi Hari Ini</th>
+                                        <th class="py-2 px-3 text-right">% Hari Ini</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="daily-product-tbody" class="divide-y divide-slate-500/15 tabular-nums text-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2.5">Rekap Harian per Petugas (FO / CS)</h3>
+                        <div class="overflow-x-auto border border-slate-500/20 rounded-xl">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-900/90 text-amber-200 border-b border-slate-500/25">
+                                        <th class="py-2 px-3">Petugas</th>
+                                        <th class="py-2 px-3">Peran</th>
+                                        <th class="py-2 px-3 text-right">Jumlah Transaksi</th>
+                                        <th class="py-2 px-3 text-right">Closing</th>
+                                        <th class="py-2 px-3 text-right">Total Nilai</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="daily-officer-tbody" class="divide-y divide-slate-500/15 tabular-nums text-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: HISTORY -->
+        <section id="tab-history" class="tab-panel hidden">
+            <div class="theme-surface rounded-2xl border p-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <h2 class="text-sm font-bold text-white">Riwayat Aktivitas</h2>
+
+                    <!-- Menu Unduh Laporan (Excel & PDF) di dalam Riwayat Aktivitas -->
+                    <div class="relative no-print" id="report-menu-wrapper">
+                        <button type="button" onclick="toggleReportMenu(event)" class="rounded-lg bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-400/45 px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 transition">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            Unduh Laporan
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <div id="report-menu-dropdown" class="hidden absolute right-0 mt-2 w-52 rounded-xl bg-[#11191c] border border-amber-400/40 shadow-2xl py-1.5 z-40">
+                            <button type="button" onclick="exportReportExcel()" class="w-full px-3.5 py-2 text-left text-xs font-semibold text-emerald-300 hover:bg-slate-800/90 flex items-center gap-2">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                Format Excel (.csv)
+                            </button>
+                            <button type="button" onclick="exportReportPDF()" class="w-full px-3.5 py-2 text-left text-xs font-semibold text-amber-300 hover:bg-slate-800/90 flex items-center gap-2">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                Format PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900/90 text-amber-200 border-b border-slate-500/25">
+                                <th class="py-2.5 px-3">Tanggal</th>
+                                <th class="py-2.5 px-3">Petugas</th>
+                                <th class="py-2.5 px-3">Unit</th>
+                                <th class="py-2.5 px-3">Produk</th>
+                                <th class="py-2.5 px-3">Status</th>
+                                <th class="py-2.5 px-3 text-right">Nilai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody" class="divide-y divide-slate-500/15 tabular-nums text-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Ringkasan per FO / AO (Januari - Desember) -->
+            <div class="theme-surface rounded-2xl border p-5 mt-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div>
+                        <h2 class="text-sm font-bold text-white">Ringkasan per FO / AO vs Target Bulanan (Januari – Desember)</h2>
+                        <p class="text-xs text-slate-300/75">Menampilkan pencapaian bulanan dan persentase (%) terhadap target bulanan per petugas (FO &amp; CS)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <select id="fo-summary-product" onchange="renderFoMonthlySummaryTable()" class="rounded-lg theme-input border px-3 py-1.5 text-xs font-semibold"></select>
+                        <select id="fo-summary-view" onchange="renderFoMonthlySummaryTable()" class="rounded-lg theme-input border px-3 py-1.5 text-xs font-semibold">
+                            <option value="pct">Tampilkan % Pencapaian</option>
+                            <option value="both">Tampilkan Nilai &amp; %</option>
+                            <option value="value">Tampilkan Nilai Saja</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-900/90 text-amber-200 border-b border-slate-500/25">
+                                <th class="py-2.5 px-3 sticky left-0 sticky-col-mobile bg-slate-900 z-10">Petugas (FO/AO)</th>
+                                <th class="py-2.5 px-3 text-right">Target / Bln</th>
+                                <th class="py-2.5 px-3 text-right">Jan</th>
+                                <th class="py-2.5 px-3 text-right">Feb</th>
+                                <th class="py-2.5 px-3 text-right">Mar</th>
+                                <th class="py-2.5 px-3 text-right">Apr</th>
+                                <th class="py-2.5 px-3 text-right">Mei</th>
+                                <th class="py-2.5 px-3 text-right">Jun</th>
+                                <th class="py-2.5 px-3 text-right">Jul</th>
+                                <th class="py-2.5 px-3 text-right">Agu</th>
+                                <th class="py-2.5 px-3 text-right">Sep</th>
+                                <th class="py-2.5 px-3 text-right">Okt</th>
+                                <th class="py-2.5 px-3 text-right">Nov</th>
+                                <th class="py-2.5 px-3 text-right">Des</th>
+                                <th class="py-2.5 px-3 text-right">Total / Avg %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fo-monthly-summary-tbody" class="divide-y divide-slate-500/15 tabular-nums text-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Target & FO/CS -->
+    <div id="target-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-[#0f1f24] border border-slate-500/30 text-slate-100 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-500/25 pb-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-amber-400"></i>
+                    Edit Target Unit & Pembagian FO / CS
+                </h3>
+                <button type="button" onclick="closeTargetModal()" class="text-slate-300/75 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="saveTargets(event)" class="space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-500/25">
+                    <p class="text-xs text-slate-200/90">Atur <strong>Target Total Bulanan</strong>, kelola <strong>Nama FO & CS</strong>, lalu bagi rata secara otomatis.</p>
+                    <button type="button" onclick="autoSplitAllocationsEvenly()" class="rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 px-3 py-1.5 text-xs font-bold">Bagi Rata ke FO & CS</button>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-3">1. Target Total Unit (Bulanan)</h4>
+                    <div id="target-inputs-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">2. Kelola Nama Petugas (FO & CS)</h4>
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <input id="new-officer-name" type="text" placeholder="Nama lengkap petugas..." class="rounded-lg theme-input border px-3 py-1.5 text-xs flex-1 min-w-[180px]">
+                        <select id="new-officer-role" class="rounded-lg theme-input border px-3 py-1.5 text-xs">
+                            <option value="FO">Funding Officer (FO)</option>
+                            <option value="CS">Customer Service (CS)</option>
+                        </select>
+                        <select id="new-officer-unit" class="rounded-lg theme-input border px-3 py-1.5 text-xs">
+                            <option value="Capem Punung" selected>Capem Punung</option>
+                        </select>
+                        <button type="button" onclick="addOfficer()" class="rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 px-3 py-1.5 text-xs font-bold">+ Tambah</button>
+                    </div>
+                    <div id="officers-chips-container" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">3. Pembagian Target per Petugas</h4>
+                    <div id="allocation-table-container" class="overflow-x-auto border border-slate-500/25 rounded-xl"></div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-500/25">
+                    <button type="button" onclick="closeTargetModal()" class="rounded-lg border border-slate-500/35 px-4 py-2 text-xs font-semibold text-slate-200">Batal</button>
+                    <button type="submit" class="rounded-lg bg-emerald-400 hover:bg-emerald-300 text-slate-950 px-5 py-2 text-xs font-bold">Simpan Target</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-amber-400 text-slate-950 px-4 py-2.5 text-xs font-bold shadow-lg"></div>
+
+    <script>
+        const PRODUCTS = [
+            { id: 'Tabungan', label: 'Target Tabungan (Rp)', type: 'nominal', unit: '' },
+            { id: 'Deposito', label: 'Target Deposito (Rp)', type: 'nominal', unit: '' },
+            { id: 'Trx Valas', label: 'Target Trx Valas (Rp)', type: 'nominal', unit: '' },
+            { id: 'Pembukaan Rekening', label: 'Pembukaan Rekening (Rek)', type: 'count', unit: 'Rek' },
+            { id: 'Aktivasi QRIS', label: 'Aktivasi QRIS (Merchant)', type: 'count', unit: 'Merchant' },
+            { id: 'Trx QRIS', label: 'Target Trx QRIS (Rp)', type: 'nominal', unit: '' },
+            { id: 'Pembukaan Laku Pandai', label: 'Pembukaan Laku Pandai (Agen)', type: 'count', unit: 'Agen' },
+            { id: 'Trx Laku Pandai', label: 'Target Trx Laku Pandai (Rp)', type: 'nominal', unit: '' }
+        ];
+
+        const DEFAULT_TARGETS = {
+            'Tabungan': 4200000000,
+            'Deposito': 5000000000,
+            'Trx Valas': 1000000000,
+            'Pembukaan Rekening': 125,
+            'Aktivasi QRIS': 30,
+            'Trx QRIS': 250000000,
+            'Pembukaan Laku Pandai': 20,
+            'Trx Laku Pandai': 350000000
+        };
+
+        const STORAGE_KEY_ACTIVITIES = 'fo_cs_activities_des2026_v1';
+        const STORAGE_KEY_TARGETS = 'fo_cs_targets_des2026_v1';
+        const STORAGE_KEY_TARGET_ALLOC = 'fo_cs_target_alloc_des2026_v1';
+        const STORAGE_KEY_OFFICERS = 'fo_cs_officers_des2026_v1';
+        const STORAGE_KEY_AUTH = 'jaction_auth_session_v1';
+
+        const AUTH_USERS = {
+            'admin': { password: 'jaction2026', name: 'Admin J-ACTION' },
+            'fo.punung': { password: '1234', name: 'FO Capem Punung' }
+        };
+
+        let activities = [];
+        let targets = { ...DEFAULT_TARGETS };
+        let targetAllocations = {};
+        let officersList = [
+            { name: 'Doni Irawan', role: 'FO', unit: 'Capem Punung' },
+            { name: 'Alya', role: 'CS', unit: 'Capem Punung' }
+        ];
+
+        let charts = {};
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function toggleLoginPassword() {
+            const inp = document.getElementById('login-password');
+            const lbl = document.getElementById('login-password-label');
+            if (!inp || !lbl) return;
+            const isPwd = inp.type === 'password';
+            inp.type = isPwd ? 'text' : 'password';
+            lbl.textContent = isPwd ? 'Sembunyi' : 'Lihat';
+        }
+
+        function handleForgotPassword() {
+            const errEl = document.getElementById('login-error');
+            if (errEl) {
+                errEl.textContent = 'Hubungi Koordinator Unit / IT untuk reset password. Akun demo: admin / jaction2026';
+                errEl.classList.remove('hidden');
+            }
+            showToast('Gunakan akun demo: admin / jaction2026');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const userInput = (document.getElementById('login-username')?.value || '').trim();
+            const passInput = document.getElementById('login-password')?.value || '';
+            const remember = Boolean(document.getElementById('login-remember')?.checked);
+            const errEl = document.getElementById('login-error');
+
+            const account = AUTH_USERS[userInput];
+            const isValid = Boolean(account && account.password === passInput);
+
+            if (!isValid) {
+                if (errEl) {
+                    errEl.textContent = 'Username atau Password salah. Coba admin / jaction2026.';
+                    errEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            if (errEl) errEl.classList.add('hidden');
+
+            const sessionPayload = JSON.stringify({
+                username: userInput,
+                name: account.name,
+                loginAt: Date.now()
+            });
+            try {
+                sessionStorage.setItem(STORAGE_KEY_AUTH, sessionPayload);
+                if (remember) {
+                    localStorage.setItem(STORAGE_KEY_AUTH, sessionPayload);
+                } else {
+                    localStorage.removeItem(STORAGE_KEY_AUTH);
+                }
+            } catch (_) {}
+
+            applyAuthState(account.name);
+            showToast(`Selamat datang, ${account.name}!`);
+        }
+
+        function logoutUser() {
+            try {
+                sessionStorage.removeItem(STORAGE_KEY_AUTH);
+                localStorage.removeItem(STORAGE_KEY_AUTH);
+            } catch (_) {}
+            const overlay = document.getElementById('login-overlay');
+            if (overlay) overlay.classList.remove('hidden');
+            const passEl = document.getElementById('login-password');
+            if (passEl) passEl.value = '';
+            showToast('Anda telah keluar dari J-ACTION.');
+        }
+
+        function applyAuthState(displayName) {
+            const overlay = document.getElementById('login-overlay');
+            if (overlay) overlay.classList.add('hidden');
+            const badge = document.getElementById('header-user-badge');
+            if (badge && displayName) badge.textContent = `Keluar (${displayName.split(' ')[0]})`;
+        }
+
+        function checkSavedAuth() {
+            try {
+                const raw = sessionStorage.getItem(STORAGE_KEY_AUTH) || localStorage.getItem(STORAGE_KEY_AUTH);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.username && AUTH_USERS[parsed.username]) {
+                    applyAuthState(parsed.name || parsed.username);
+                }
+            } catch (_) {}
+        }
+
+        function formatValue(val, type = 'nominal') {
+            const n = Math.round(Number(val || 0));
+            return n.toLocaleString('id-ID', { maximumFractionDigits: 0 });
+        }
+
+        function loadData() {
+            try {
+                const a = localStorage.getItem(STORAGE_KEY_ACTIVITIES);
+                activities = a ? JSON.parse(a) : [
+                    { id: 1, date: '2026-12-23', officer: 'Doni Irawan', role: 'FO', unit: 'Capem Punung', product: 'Tabungan', status: 'Closing', amount: 1620000000 },
+                    { id: 2, date: '2026-12-23', officer: 'Alya', role: 'CS', unit: 'Capem Punung', product: 'Aktivasi QRIS', status: 'Follow-up', amount: 8 },
+                    { id: 3, date: '2026-12-22', officer: 'Doni Irawan', role: 'FO', unit: 'Capem Punung', product: 'Deposito', status: 'Prospek', amount: 1200000000 }
+                ];
+            } catch (e) { activities = []; }
+
+            try {
+                const t = localStorage.getItem(STORAGE_KEY_TARGETS);
+                targets = t ? { ...DEFAULT_TARGETS, ...JSON.parse(t) } : { ...DEFAULT_TARGETS };
+            } catch (e) { targets = { ...DEFAULT_TARGETS }; }
+
+            try {
+                const al = localStorage.getItem(STORAGE_KEY_TARGET_ALLOC);
+                targetAllocations = al ? JSON.parse(al) : {};
+            } catch (e) { targetAllocations = {}; }
+
+            try {
+                const o = localStorage.getItem(STORAGE_KEY_OFFICERS);
+                if (o) {
+                    const parsedOfficers = JSON.parse(o);
+                    const isLegacyDefault = Array.isArray(parsedOfficers) &&
+                        parsedOfficers.length === 4 &&
+                        parsedOfficers.some(x => x.name === 'Andi Wijaya') &&
+                        parsedOfficers.some(x => x.name === 'Siti Aminah');
+                    officersList = isLegacyDefault
+                        ? [
+                            { name: 'Doni Irawan', role: 'FO', unit: 'Capem Punung' },
+                            { name: 'Alya', role: 'CS', unit: 'Capem Punung' }
+                        ]
+                        : parsedOfficers;
+                }
+            } catch (e) {}
+        }
+
+        function saveData() {
+            localStorage.setItem(STORAGE_KEY_ACTIVITIES, JSON.stringify(activities));
+            localStorage.setItem(STORAGE_KEY_TARGETS, JSON.stringify(targets));
+            localStorage.setItem(STORAGE_KEY_TARGET_ALLOC, JSON.stringify(targetAllocations));
+            localStorage.setItem(STORAGE_KEY_OFFICERS, JSON.stringify(officersList));
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                const active = b.getAttribute('data-tab') === tab;
+                b.classList.toggle('border-amber-400', active);
+                b.classList.toggle('text-amber-300', active);
+                b.classList.toggle('border-transparent', !active);
+                b.classList.toggle('text-slate-300/75', !active);
+            });
+        }
+
+        function applyGlobalFilters() {
+            renderAll();
+        }
+
+        function toggleReportMenu(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('report-menu-dropdown');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('report-menu-wrapper');
+            const menu = document.getElementById('report-menu-dropdown');
+            if (wrapper && menu && !wrapper.contains(e.target)) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        function escapeCsvCell(val) {
+            const str = String(val ?? '');
+            return `"${str.replace(/"/g, '""')}"`;
+        }
+
+        function createWingWatermarkDataUrl(alpha = 0.4) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 360;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return null;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.globalAlpha = alpha;
+
+            const layers = [
+                { d: 'M60 340 C260 275, 455 155, 600 20 C560 135, 480 212, 375 268 Z', color: '#eab308' },
+                { d: 'M60 340 C305 292, 485 215, 624 115 C565 208, 470 272, 355 312 Z', color: '#ca8a04' },
+                { d: 'M60 340 C340 315, 515 272, 628 214 C550 284, 442 322, 305 344 Z', color: '#a16207' },
+                { d: 'M60 340 C365 335, 520 315, 615 288 C525 334, 415 352, 265 358 Z', color: '#713f12' }
+            ];
+
+            layers.forEach(layer => {
+                const path = new Path2D(layer.d);
+                ctx.fillStyle = layer.color;
+                ctx.fill(path);
+            });
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function exportReportExcel() {
+            const menu = document.getElementById('report-menu-dropdown');
+            if (menu) menu.classList.add('hidden');
+
+            const filtered = getFilteredActivities();
+            const metrics = calculateMetrics(filtered);
+            const unitName = document.getElementById('filter-unit')?.value || 'Capem Punung';
+
+            const lines = [
+                ['Laporan Aktivitas FO & CS - J-ACTION', unitName, '2026-12-23'],
+                [],
+                ['RINGKASAN TARGET & PENCAPAIAN'],
+                ['Produk', 'Target Bulanan', 'Pencapaian Bulan Berjalan', '% thd Target Bulanan', 'Target Tahunan', '% thd Target Tahunan'],
+                ...PRODUCTS.map(p => {
+                    const m = metrics.byProduct[p.id];
+                    return [p.id, Math.round(m.targetBulan), Math.round(m.sum), `${Math.round(m.pctBulan)}%`, Math.round(m.targetTahun), `${Math.round(m.pctTahun)}%`];
+                }),
+                [],
+                ['RIWAYAT AKTIVITAS'],
+                ['Tanggal', 'Petugas', 'Peran', 'Unit', 'Produk', 'Status', 'Nilai'],
+                ...filtered.map(a => [a.date, a.officer, a.role, a.unit, a.product, a.status, Math.round(Number(a.amount || 0))]),
+                [],
+                ['RINGKASAN PER FO/AO (JAN - DES) - PRODUK: ' + (document.getElementById('fo-summary-product')?.value || 'Tabungan')],
+                ['Petugas', 'Peran', 'Target/Bln', 'Jan (%)', 'Feb (%)', 'Mar (%)', 'Apr (%)', 'Mei (%)', 'Jun (%)', 'Jul (%)', 'Agu (%)', 'Sep (%)', 'Okt (%)', 'Nov (%)', 'Des (%)', 'Total Nilai'],
+                ...buildFoMonthlySummaryRows(filtered, document.getElementById('fo-summary-product')?.value || 'Tabungan').map(r => [
+                    r.name,
+                    r.role,
+                    r.targetVal,
+                    ...r.months.map(m => `${m.pct}%`),
+                    r.totalVal
+                ])
+            ];
+
+            const csvContent = '\uFEFF' + lines.map(row => row.map(escapeCsvCell).join(';')).join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Laporan_FO_CS_${unitName.replace(/\s+/g, '_')}_2026-12-23.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Laporan Excel (.csv) berhasil diunduh.');
+        }
+
+        function exportReportPDF() {
+            const menu = document.getElementById('report-menu-dropdown');
+            if (menu) menu.classList.add('hidden');
+
+            try {
+                const jsPDFCtor = window.jspdf?.jsPDF;
+                if (!jsPDFCtor) {
+                    throw new Error('jsPDF belum termuat.');
+                }
+
+                const doc = new jsPDFCtor({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                const pageW = doc.internal.pageSize.getWidth();
+                const pageH = doc.internal.pageSize.getHeight();
+                const filtered = getFilteredActivities();
+                const metrics = calculateMetrics(filtered);
+                const unitName = document.getElementById('filter-unit')?.value || 'Capem Punung';
+
+                // Latar belakang dasar putih bersih
+                doc.setFillColor(255, 255, 255);
+                doc.rect(0, 0, pageW, pageH, 'F');
+
+                // Header PDF gelap + lambang sayap emas di sisi kanan header
+                doc.setFillColor(22, 22, 20);
+                doc.rect(0, 0, pageW, 25, 'F');
+
+                const wingImg = createWingWatermarkDataUrl(0.65);
+                if (wingImg) {
+                    // Badge logo di depan tulisan J-ACTION (seperti di header dashboard)
+                    const boxX = 14;
+                    const boxY = 4.5;
+                    const boxSize = 16;
+                    const pad = 2.2;
+
+                    doc.setFillColor(12, 10, 9);
+                    doc.setDrawColor(250, 204, 21);
+                    doc.setLineWidth(0.5);
+                    doc.roundedRect(boxX, boxY, boxSize, boxSize, 3, 3, 'FD');
+
+                    // Clip area di dalam kotak agar sayap tidak pernah menembus garis
+                    doc.saveGraphicsState();
+                    doc.roundedRect(boxX + 0.8, boxY + 0.8, boxSize - 1.6, boxSize - 1.6, 2.4, 2.4, 'S');
+                    const maxW = boxSize - pad * 2;
+                    const maxH = boxSize - pad * 2;
+                    const ratio = 640 / 360;
+                    let badgeWingW = maxW;
+                    let badgeWingH = badgeWingW / ratio;
+                    if (badgeWingH > maxH) {
+                        badgeWingH = maxH;
+                        badgeWingW = badgeWingH * ratio;
+                    }
+                    const badgeWingX = boxX + (boxSize - badgeWingW) / 2;
+                    const badgeWingY = boxY + (boxSize - badgeWingH) / 2;
+                    doc.addImage(wingImg, 'PNG', badgeWingX, badgeWingY, badgeWingW, badgeWingH, undefined, 'FAST');
+                    doc.restoreGraphicsState();
+
+                    // Gambar ulang border luar agar tetap tajam di atas tepi gambar
+                    doc.setDrawColor(250, 204, 21);
+                    doc.setLineWidth(0.55);
+                    doc.roundedRect(boxX, boxY, boxSize, boxSize, 3, 3, 'S');
+
+                    // Lambang sayap emas dekoratif di sisi kanan header
+                    const wingH = 22;
+                    const wingW = (wingH * 640) / 360;
+                    doc.addImage(wingImg, 'PNG', pageW - wingW - 6, 1.5, wingW, wingH, undefined, 'FAST');
+                }
+
+                doc.setDrawColor(234, 179, 8);
+                doc.setLineWidth(0.9);
+                doc.line(0, 25, pageW, 25);
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(14);
+                doc.text('J-ACTION', 34, 12.5);
+
+                doc.setTextColor(250, 204, 21);
+                doc.setFontSize(10);
+                doc.text('LAPORAN AKTIVITAS FUNDING OFFICER & CS', 68, 12.5);
+
+                doc.setTextColor(226, 232, 240);
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(8.5);
+                doc.text(`Unit: ${unitName}   |   Tanggal Cetak: 2026-12-23   |   Total Aktivitas: ${metrics.totalAct}`, 34, 20);
+
+                // Tabel 1: Ringkasan Target & Pencapaian (6 Kolom)
+                doc.setTextColor(15, 23, 42);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.text('Ringkasan Target & Pencapaian (6 Kolom)', 14, 34);
+
+                doc.autoTable({
+                    startY: 37,
+                    head: [['Produk', 'Target Bulanan', 'Pencapaian Bulan Berjalan', '% thd Target Bulanan', 'Target Tahunan', '% thd Target Tahunan']],
+                    body: PRODUCTS.map(p => {
+                        const m = metrics.byProduct[p.id];
+                        return [
+                            p.id,
+                            formatValue(m.targetBulan, p.type),
+                            formatValue(m.sum, p.type),
+                            `${Math.round(m.pctBulan)}%`,
+                            formatValue(m.targetTahun, p.type),
+                            `${Math.round(m.pctTahun)}%`
+                        ];
+                    }),
+                    theme: 'grid',
+                    styles: { fontSize: 8, cellPadding: 2, fillColor: [255, 255, 255], textColor: [0, 0, 0], lineColor: [203, 213, 225] },
+                    headStyles: { fillColor: [22, 22, 20], textColor: [250, 204, 21], fontStyle: 'bold' },
+                    columnStyles: {
+                        1: { halign: 'right' },
+                        2: { halign: 'right' },
+                        3: { halign: 'right' },
+                        4: { halign: 'right' },
+                        5: { halign: 'right' }
+                    }
+                });
+
+                // Tabel 2: Riwayat Aktivitas
+                const nextY = (doc.lastAutoTable?.finalY || 95) + 8;
+                doc.setTextColor(15, 23, 42);
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(10);
+                doc.text('Riwayat Aktivitas', 14, nextY);
+
+                doc.autoTable({
+                    startY: nextY + 3,
+                    head: [['Tanggal', 'Petugas', 'Peran', 'Unit', 'Produk', 'Status', 'Nilai']],
+                    body: filtered.map(a => [
+                        a.date,
+                        a.officer,
+                        a.role,
+                        a.unit,
+                        a.product,
+                        a.status,
+                        formatValue(a.amount, a.product.startsWith('Trx') || a.product === 'Tabungan' || a.product === 'Deposito' ? 'nominal' : 'count')
+                    ]),
+                    theme: 'grid',
+                    styles: { fontSize: 8, cellPadding: 2, fillColor: [255, 255, 255], textColor: [0, 0, 0], lineColor: [203, 213, 225] },
+                    headStyles: { fillColor: [22, 22, 20], textColor: [250, 204, 21], fontStyle: 'bold' },
+                    columnStyles: { 6: { halign: 'right' } },
+                    didParseCell: (data) => {
+                        if (data.section === 'body') {
+                            data.cell.styles.fillColor = [255, 255, 255];
+                            data.cell.styles.textColor = [0, 0, 0];
+                        }
+                    }
+                });
+
+                const fileName = `Laporan_FO_CS_${unitName.replace(/\s+/g, '_')}_2026-12-23.pdf`;
+                doc.save(fileName);
+                showToast(`File PDF "${fileName}" berhasil diunduh.`);
+            } catch (err) {
+                console.error('Export PDF error:', err);
+                showToast('Gagal membuat file PDF. Mencoba dialog cetak...');
+                try { window.print(); } catch (_) {}
+            }
+        }
+
+        function renderAll() {
+            const filtered = getFilteredActivities();
+            const metrics = calculateMetrics(filtered);
+            renderSummaryCards(metrics);
+            renderSixColRows('mini-mtoyoy-tbody', metrics);
+            renderSixColRows('mtoyoy-tbody', metrics);
+            renderDailyMonitoring(filtered);
+            renderFoCsTargetTable(filtered);
+            renderHistoryTable(filtered);
+            renderFoMonthlySummaryTable(filtered);
+            renderDashboardCharts(filtered, metrics);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderDailyMonitoring(filtered = getFilteredActivities()) {
+            const dateVal = document.getElementById('daily-monitor-date')?.value || '2026-12-23';
+            const roleVal = document.getElementById('daily-monitor-role')?.value || 'ALL';
+
+            const dayActivities = filtered.filter(a =>
+                a.date === dateVal && (roleVal === 'ALL' || a.role === roleVal)
+            );
+
+            const closingDay = dayActivities.filter(a => a.status === 'Closing').length;
+            const foDay = dayActivities.filter(a => a.role === 'FO').length;
+            const csDay = dayActivities.filter(a => a.role === 'CS').length;
+
+            const cardsEl = document.getElementById('daily-summary-cards');
+            if (cardsEl) {
+                const cards = [
+                    { label: `Aktivitas (${dateVal})`, val: dayActivities.length, accent: 'text-emerald-300' },
+                    { label: 'Closing Hari Ini', val: closingDay, accent: 'text-amber-300' },
+                    { label: 'FO Hari Ini', val: foDay, accent: 'text-sky-300' },
+                    { label: 'CS Hari Ini', val: csDay, accent: 'text-purple-300' }
+                ];
+                cardsEl.innerHTML = cards.map(c => `
+                    <div class="bg-slate-900/75 border border-slate-500/25 rounded-xl p-3.5">
+                        <p class="text-[11px] text-slate-300/80">${c.label}</p>
+                        <p class="text-xl font-extrabold mt-1 tabular-nums ${c.accent}">${c.val}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Tabel per produk
+            const prodTbody = document.getElementById('daily-product-tbody');
+            const pctList = [];
+            if (prodTbody) {
+                prodTbody.innerHTML = PRODUCTS.map(p => {
+                    const monthTarget = Number(targets[p.id] ?? DEFAULT_TARGETS[p.id] ?? 0);
+                    const dailyTarget = Math.round(monthTarget / 22);
+                    const actualDay = Math.round(
+                        dayActivities
+                            .filter(a => a.product === p.id)
+                            .reduce((acc, a) => acc + Number(a.amount || 0), 0)
+                    );
+                    const pct = dailyTarget > 0 ? Math.round((actualDay / dailyTarget) * 100) : 0;
+                    pctList.push(pct);
+                    const pctColor = pct >= 100 ? 'text-emerald-300 font-bold' : (pct >= 50 ? 'text-amber-300' : 'text-slate-300');
+                    return `
+                        <tr>
+                            <td class="py-2 px-3 font-medium">${p.id}</td>
+                            <td class="py-2 px-3 text-right">${formatValue(dailyTarget, p.type)}</td>
+                            <td class="py-2 px-3 text-right font-semibold text-white">${formatValue(actualDay, p.type)}</td>
+                            <td class="py-2 px-3 text-right ${pctColor}">${pct}%</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+
+            // Tabel per petugas
+            const offTbody = document.getElementById('daily-officer-tbody');
+            if (offTbody) {
+                const scopedOfficers = officersList.filter(o => roleVal === 'ALL' || o.role === roleVal);
+                const rows = scopedOfficers.map(o => {
+                    const items = dayActivities.filter(a => a.officer === o.name);
+                    const trxCount = items.length;
+                    const closingCount = items.filter(a => a.status === 'Closing').length;
+                    const totalVal = Math.round(items.reduce((acc, a) => acc + Number(a.amount || 0), 0));
+                    return { name: o.name, role: o.role, trxCount, closingCount, totalVal };
+                });
+
+                offTbody.innerHTML = rows.length ? rows.map(r => `
+                    <tr>
+                        <td class="py-2 px-3 font-semibold">${r.name}</td>
+                        <td class="py-2 px-3">
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${r.role === 'FO' ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/20 text-sky-300'}">${r.role}</span>
+                        </td>
+                        <td class="py-2 px-3 text-right">${r.trxCount}</td>
+                        <td class="py-2 px-3 text-right text-emerald-300 font-semibold">${r.closingCount}</td>
+                        <td class="py-2 px-3 text-right font-bold text-white">${formatValue(r.totalVal, 'nominal')}</td>
+                    </tr>
+                `).join('') : `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-400">Tidak ada aktivitas pada tanggal ini.</td></tr>`;
+            }
+
+            // Grafik tren 7 hari terakhir hingga tanggal terpilih
+            const ctx = document.getElementById('chartDailyMonitoring')?.getContext('2d');
+            if (ctx && window.Chart) {
+                if (charts.daily) charts.daily.destroy();
+                const baseDate = new Date(`${dateVal}T00:00:00`);
+                const labels = [];
+                const counts = [];
+                for (let i = 6; i >= 0; i--) {
+                    const d = new Date(baseDate);
+                    d.setDate(baseDate.getDate() - i);
+                    const iso = d.toISOString().slice(0, 10);
+                    labels.push(iso.slice(5));
+                    const c = filtered.filter(a => a.date === iso && (roleVal === 'ALL' || a.role === roleVal)).length;
+                    counts.push(c);
+                }
+
+                charts.daily = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: 'Jumlah Aktivitas Harian',
+                            data: counts,
+                            backgroundColor: '#eab308',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { labels: { color: '#e2e8f0' } } },
+                        scales: {
+                            x: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+                            y: { beginAtZero: true, ticks: { stepSize: 1, color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function exportDailyMonitoringCSV() {
+            const dateVal = document.getElementById('daily-monitor-date')?.value || '2026-12-23';
+            const roleVal = document.getElementById('daily-monitor-role')?.value || 'ALL';
+            const unitName = document.getElementById('filter-unit')?.value || 'Capem Punung';
+            const dayActivities = getFilteredActivities().filter(a =>
+                a.date === dateVal && (roleVal === 'ALL' || a.role === roleVal)
+            );
+
+            const lines = [
+                ['Monitoring Harian FO & CS', unitName, dateVal, roleVal],
+                ['Tanggal', 'Petugas', 'Peran', 'Unit', 'Produk', 'Status', 'Nilai'],
+                ...dayActivities.map(a => [a.date, a.officer, a.role, a.unit, a.product, a.status, Math.round(Number(a.amount || 0))])
+            ];
+
+            const csvContent = '\uFEFF' + lines.map(row => row.map(escapeCsvCell).join(';')).join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `Monitoring_Harian_${unitName.replace(/\s+/g, '_')}_${dateVal}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('CSV Monitoring Harian berhasil diunduh.');
+        }
+
+        function buildFoMonthlySummaryRows(filtered, productId) {
+            const prodMeta = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+            const activeOfficers = officersList.length
+                ? officersList
+                : Array.from(new Set(filtered.map(a => a.officer))).map(name => ({ name, role: 'FO', unit: 'Capem Punung' }));
+
+            return activeOfficers.map(officer => {
+                const targetVal = getOfficerTargetValue(officer.name, prodMeta.id);
+                const months = Array.from({ length: 12 }, (_, monthIdx) => {
+                    const mKey = String(monthIdx + 1).padStart(2, '0');
+                    const sum = filtered
+                        .filter(a => a.officer === officer.name && a.product === prodMeta.id && String(a.date || '').slice(5, 7) === mKey)
+                        .reduce((acc, a) => acc + Number(a.amount || 0), 0);
+                    const roundedSum = Math.round(sum);
+                    const pct = targetVal > 0 ? Math.round((roundedSum / targetVal) * 100) : 0;
+                    return { monthIdx, sum: roundedSum, pct };
+                });
+                const totalVal = months.reduce((acc, m) => acc + m.sum, 0);
+                const avgPct = Math.round(months.reduce((acc, m) => acc + m.pct, 0) / 12);
+                return {
+                    name: officer.name,
+                    role: officer.role,
+                    type: prodMeta.type,
+                    targetVal,
+                    months,
+                    totalVal,
+                    avgPct
+                };
+            });
+        }
+
+        function renderFoMonthlySummaryTable(filtered = getFilteredActivities()) {
+            const tbody = document.getElementById('fo-monthly-summary-tbody');
+            if (!tbody) return;
+
+            const productId = document.getElementById('fo-summary-product')?.value || 'Tabungan';
+            const viewMode = document.getElementById('fo-summary-view')?.value || 'pct';
+            const rows = buildFoMonthlySummaryRows(filtered, productId);
+
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="15" class="py-4 px-3 text-center text-slate-400">Belum ada data petugas FO/AO.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(r => {
+                const cells = r.months.map(m => {
+                    const badgeColor = m.pct >= 100
+                        ? 'text-emerald-300 font-bold'
+                        : (m.pct >= 50 ? 'text-amber-300 font-semibold' : 'text-slate-300');
+                    if (viewMode === 'value') {
+                        return `<td class="py-2 px-2.5 text-right whitespace-nowrap">${formatValue(m.sum, r.type)}</td>`;
+                    }
+                    if (viewMode === 'both') {
+                        return `
+                            <td class="py-2 px-2.5 text-right whitespace-nowrap">
+                                <div class="${badgeColor}">${m.pct}%</div>
+                                <div class="text-[10px] text-slate-400">${formatValue(m.sum, r.type)}</div>
+                            </td>
+                        `;
+                    }
+                    return `<td class="py-2 px-2.5 text-right whitespace-nowrap ${badgeColor}">${m.pct}%</td>`;
+                }).join('');
+
+                return `
+                    <tr>
+                        <td class="py-2 px-3 font-semibold whitespace-nowrap sticky left-0 sticky-col-mobile bg-[#181917] z-10">
+                            ${r.name}
+                            <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] ${r.role === 'FO' ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/20 text-sky-300'}">${r.role}</span>
+                        </td>
+                        <td class="py-2 px-3 text-right whitespace-nowrap font-semibold text-amber-200">${formatValue(r.targetVal, r.type)}</td>
+                        ${cells}
+                        <td class="py-2 px-3 text-right whitespace-nowrap">
+                            <div class="font-bold text-white">${formatValue(r.totalVal, r.type)}</div>
+                            <div class="text-[10px] text-emerald-300">Avg: ${r.avgPct}%</div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function getOfficerTargetValue(officerName, productId) {
+            const explicit = targetAllocations?.[officerName]?.[productId];
+            if (explicit !== undefined && explicit !== null && Number(explicit) > 0) {
+                return Math.round(Number(explicit));
+            }
+            const baseTarget = Number(targets[productId] ?? DEFAULT_TARGETS[productId] ?? 0);
+            if (!officersList.length || baseTarget <= 0) return 0;
+            return Math.round(baseTarget / officersList.length);
+        }
+
+        function renderFoCsTargetTable(filtered = getFilteredActivities()) {
+            const tbody = document.getElementById('fo-cs-target-tbody');
+            if (!tbody) return;
+
+            const roleFilter = document.getElementById('fo-cs-role-filter')?.value || 'ALL';
+            const scopedOfficers = officersList.filter(o => roleFilter === 'ALL' || o.role === roleFilter);
+
+            const rows = [];
+            scopedOfficers.forEach(officer => {
+                PRODUCTS.forEach(prod => {
+                    const actual = filtered
+                        .filter(a => a.officer === officer.name && a.product === prod.id)
+                        .reduce((acc, a) => acc + Number(a.amount || 0), 0);
+                    const targetVal = getOfficerTargetValue(officer.name, prod.id);
+                    if (actual === 0 && targetVal === 0) return;
+
+                    const pct = targetVal > 0 ? Math.round((actual / targetVal) * 100) : 0;
+                    const diff = Math.round(actual - targetVal);
+                    rows.push({
+                        officer: officer.name,
+                        role: officer.role,
+                        product: prod.id,
+                        type: prod.type,
+                        actual: Math.round(actual),
+                        targetVal: Math.round(targetVal),
+                        pct,
+                        diff
+                    });
+                });
+            });
+
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-4 px-3 text-center text-slate-400">Belum ada aktivitas atau target FO/CS untuk filter ini.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = rows.map(r => {
+                const pctColor = r.pct >= 100 ? 'text-emerald-300 font-bold' : (r.pct >= 50 ? 'text-amber-300 font-semibold' : 'text-rose-300');
+                const diffText = (r.diff >= 0 ? '+' : '') + formatValue(r.diff, r.type);
+                const diffColor = r.diff >= 0 ? 'text-emerald-300' : 'text-slate-300';
+                return `
+                    <tr>
+                        <td class="py-2 px-3 font-semibold">${r.officer}</td>
+                        <td class="py-2 px-3">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.role === 'FO' ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/20 text-sky-300'}">${r.role}</span>
+                        </td>
+                        <td class="py-2 px-3">${r.product}</td>
+                        <td class="py-2 px-3 text-right font-semibold text-white">${formatValue(r.actual, r.type)}</td>
+                        <td class="py-2 px-3 text-right">${formatValue(r.targetVal, r.type)}</td>
+                        <td class="py-2 px-3 text-right ${pctColor}">${r.pct}%</td>
+                        <td class="py-2 px-3 text-right ${diffColor}">${diffText}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function getFilteredActivities() {
+            const unitVal = document.getElementById('filter-unit')?.value || 'Capem Punung';
+            return activities.filter(a => !unitVal || a.unit === unitVal);
+        }
+
+        function calculateMetrics(filtered) {
+            const byProduct = {};
+            let closingCount = 0;
+            let foCount = 0;
+            let csCount = 0;
+            let pctSum = 0;
+
+            PRODUCTS.forEach(p => {
+                const targetBulan = Number(targets[p.id] ?? DEFAULT_TARGETS[p.id] ?? 0);
+                const targetTahun = targetBulan * 12;
+                const foSum = filtered
+                    .filter(a => a.product === p.id && a.role === 'FO')
+                    .reduce((acc, a) => acc + Number(a.amount || 0), 0);
+                const csSum = filtered
+                    .filter(a => a.product === p.id && a.role === 'CS')
+                    .reduce((acc, a) => acc + Number(a.amount || 0), 0);
+                const otherSum = filtered
+                    .filter(a => a.product === p.id && a.role !== 'FO' && a.role !== 'CS')
+                    .reduce((acc, a) => acc + Number(a.amount || 0), 0);
+                const sum = foSum + csSum + otherSum;
+                const pctBulan = targetBulan > 0 ? (sum / targetBulan) * 100 : 0;
+                const pctTahun = targetTahun > 0 ? (sum / targetTahun) * 100 : 0;
+                byProduct[p.id] = { targetBulan, targetTahun, foSum, csSum, sum, pctBulan, pctTahun };
+                pctSum += Math.min(pctBulan, 100);
+            });
+
+            filtered.forEach(a => {
+                if (a.status === 'Closing') closingCount += 1;
+                if (a.role === 'FO') foCount += 1;
+                if (a.role === 'CS') csCount += 1;
+            });
+
+            return {
+                totalAct: filtered.length,
+                closingCount,
+                foCount,
+                csCount,
+                avgPct: PRODUCTS.length ? Math.round(pctSum / PRODUCTS.length) : 0,
+                byProduct
+            };
+        }
+
+        function renderSummaryCards(metrics) {
+            const el = document.getElementById('summary-cards');
+            if (!el) return;
+            const cards = [
+                { label: 'Total Aktivitas Tercatat', val: metrics.totalAct, accent: 'text-emerald-300' },
+                { label: 'Closing / Berhasil', val: metrics.closingCount, accent: 'text-amber-300' },
+                { label: 'Aktivitas FO vs CS', val: `${metrics.foCount} / ${metrics.csCount}`, accent: 'text-sky-300' },
+                { label: 'Rata-rata Pencapaian KPI', val: `${metrics.avgPct}%`, accent: 'text-amber-300' }
+            ];
+            el.innerHTML = cards.map(c => `
+                <div class="theme-surface rounded-2xl border p-4">
+                    <p class="text-xs text-slate-300/80">${c.label}</p>
+                    <p class="text-2xl font-extrabold mt-1 tabular-nums ${c.accent}">${c.val}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderSixColRows(tbodyId, metrics) {
+            const tbody = document.getElementById(tbodyId);
+            if (!tbody) return;
+            tbody.innerHTML = PRODUCTS.map(p => {
+                const m = metrics.byProduct[p.id];
+                return `
+                    <tr>
+                        <td class="py-2 px-3 font-medium">${p.id}</td>
+                        <td class="py-2 px-3 text-right">${formatValue(m.targetBulan, p.type)}</td>
+                        <td class="py-2 px-3 text-right">
+                            <div class="font-semibold text-white">${formatValue(m.sum, p.type)}</div>
+                            <div class="text-[10px] text-slate-400">FO: ${formatValue(m.foSum, p.type)} · CS: ${formatValue(m.csSum, p.type)}</div>
+                        </td>
+                        <td class="py-2 px-3 text-right">${Math.round(m.pctBulan)}%</td>
+                        <td class="py-2 px-3 text-right">${formatValue(m.targetTahun, p.type)}</td>
+                        <td class="py-2 px-3 text-right">${Math.round(m.pctTahun)}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderHistoryTable(filtered) {
+            const tbody = document.getElementById('history-tbody');
+            if (!tbody) return;
+            tbody.innerHTML = filtered.map(a => {
+                const isNominal = a.product.startsWith('Trx') || a.product === 'Tabungan' || a.product === 'Deposito';
+                const rowClass = a.status === 'Follow-up'
+                    ? 'bg-amber-500/15'
+                    : (a.status === 'Prospek' ? 'bg-sky-500/15' : '');
+                return `
+                    <tr class="${rowClass}">
+                        <td class="py-2 px-3">${a.date}</td>
+                        <td class="py-2 px-3 font-semibold">${a.officer}</td>
+                        <td class="py-2 px-3">${a.unit}</td>
+                        <td class="py-2 px-3">${a.product}</td>
+                        <td class="py-2 px-3">${a.status}</td>
+                        <td class="py-2 px-3 text-right text-emerald-300 font-semibold">${formatValue(a.amount, isNominal ? 'nominal' : 'count')}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function populateFormDropdowns() {
+            const officerSelect = document.getElementById('act-officer');
+            if (officerSelect) {
+                officerSelect.innerHTML = officersList
+                    .map(o => `<option value="${o.name}" data-role="${o.role}" data-unit="${o.unit}">${o.name} (${o.role})</option>`)
+                    .join('');
+                syncOfficerMeta();
+            }
+
+            const prodSelect = document.getElementById('act-product');
+            if (prodSelect) {
+                prodSelect.innerHTML = PRODUCTS
+                    .map(p => `<option value="${p.id}">${p.id}</option>`)
+                    .join('');
+            }
+
+            const summaryProdSelect = document.getElementById('fo-summary-product');
+            if (summaryProdSelect) {
+                const currentVal = summaryProdSelect.value;
+                summaryProdSelect.innerHTML = PRODUCTS
+                    .map(p => `<option value="${p.id}">${p.id}</option>`)
+                    .join('');
+                if (currentVal && PRODUCTS.some(p => p.id === currentVal)) {
+                    summaryProdSelect.value = currentVal;
+                }
+            }
+
+            populateComboOfficers();
+        }
+
+        function syncOfficerMeta() {
+            const officerSelect = document.getElementById('act-officer');
+            const selected = officerSelect?.selectedOptions?.[0];
+            if (!selected) return;
+            const roleEl = document.getElementById('act-role');
+            const unitEl = document.getElementById('act-unit');
+            if (roleEl && selected.dataset.role) roleEl.value = selected.dataset.role;
+            if (unitEl && selected.dataset.unit) unitEl.value = selected.dataset.unit;
+        }
+
+        function populateComboOfficers() {
+            const roleFilter = document.getElementById('combo-role')?.value || 'ALL';
+            const comboSelect = document.getElementById('combo-officer');
+            if (!comboSelect) return;
+            const filteredOfficers = officersList.filter(o => roleFilter === 'ALL' || o.role === roleFilter);
+            comboSelect.innerHTML = `<option value="ALL">Semua Petugas</option>` +
+                filteredOfficers.map(o => `<option value="${o.name}">${o.name}</option>`).join('');
+        }
+
+        function renderDashboardCharts(filtered = getFilteredActivities(), metrics = calculateMetrics(filtered)) {
+            if (!window.Chart) return;
+
+            const barCtx = document.getElementById('chartTargetVsRealisasi')?.getContext('2d');
+            if (barCtx) {
+                if (charts.bar) charts.bar.destroy();
+                charts.bar = new Chart(barCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: PRODUCTS.map(p => p.id),
+                        datasets: [{
+                            label: 'Realisasi (%)',
+                            data: PRODUCTS.map(p => Math.round(metrics.byProduct[p.id].pctBulan)),
+                            backgroundColor: '#10b981',
+                            borderColor: '#eab308',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { labels: { color: '#e2e8f0' } } },
+                        scales: {
+                            x: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+                            y: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+                        }
+                    }
+                });
+            }
+
+            const donutCtx = document.getElementById('chartFoCs')?.getContext('2d');
+            if (donutCtx) {
+                if (charts.donut) charts.donut.destroy();
+                charts.donut = new Chart(donutCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['FO', 'CS'],
+                        datasets: [{
+                            data: [metrics.foCount, metrics.csCount],
+                            backgroundColor: ['#eab308', '#0ea5e9'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { labels: { color: '#e2e8f0' } } }
+                    }
+                });
+            }
+
+            const comboCtx = document.getElementById('chartComboAktivitas')?.getContext('2d');
+            if (comboCtx) {
+                if (charts.combo) charts.combo.destroy();
+                const days = Array.from({ length: 10 }, (_, i) => `Des ${i + 14}`);
+                const roleFilter = document.getElementById('combo-role')?.value || 'ALL';
+                const officerFilter = document.getElementById('combo-officer')?.value || 'ALL';
+                const scoped = filtered.filter(a =>
+                    (roleFilter === 'ALL' || a.role === roleFilter) &&
+                    (officerFilter === 'ALL' || a.officer === officerFilter)
+                );
+                const baseVal = scoped.length;
+                const actualSeries = days.map((_, idx) => Math.min(baseVal, Math.round((baseVal * (idx + 1)) / days.length)));
+                const targetSeries = days.map((_, idx) => Math.round(((idx + 1) / days.length) * Math.max(baseVal, 5)));
+
+                charts.combo = new Chart(comboCtx, {
+                    type: 'line',
+                    data: {
+                        labels: days,
+                        datasets: [
+                            { label: 'Aktivitas Kumulatif', data: actualSeries, borderColor: '#10b981', tension: 0.3 },
+                            { label: 'Target Kumulatif', data: targetSeries, borderColor: '#eab308', borderDash: [5, 5], tension: 0.3 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { labels: { color: '#e2e8f0' } } },
+                        scales: {
+                            x: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+                            y: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function addActivity(e) {
+            e.preventDefault();
+            const entry = {
+                id: Date.now(),
+                date: document.getElementById('act-date').value,
+                officer: document.getElementById('act-officer').value,
+                role: document.getElementById('act-role').value,
+                unit: document.getElementById('act-unit').value,
+                product: document.getElementById('act-product').value,
+                status: document.getElementById('act-status').value,
+                amount: Number(document.getElementById('act-amount').value || 0)
+            };
+            activities.unshift(entry);
+            saveData();
+            renderAll();
+            switchTab('history');
+            showToast('Aktivitas berhasil disimpan.');
+        }
+
+        function openTargetModal() {
+            const container = document.getElementById('target-inputs-container');
+            if (container) {
+                container.innerHTML = PRODUCTS.map(p => `
+                    <div class="bg-slate-900/70 border border-slate-500/25 rounded-xl p-3">
+                        <label class="block text-[11px] font-semibold text-slate-200 mb-1">${p.label}</label>
+                        <input type="number" step="any" min="0" data-target-product="${p.id}" value="${targets[p.id] ?? DEFAULT_TARGETS[p.id] ?? 0}" class="w-full rounded-lg theme-input border px-2.5 py-1.5 text-xs">
+                    </div>
+                `).join('');
+            }
+            renderOfficersChips();
+            renderAllocationTable();
+            const modal = document.getElementById('target-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeTargetModal() {
+            const modal = document.getElementById('target-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function addOfficer() {
+            const nameEl = document.getElementById('new-officer-name');
+            const roleEl = document.getElementById('new-officer-role');
+            const unitEl = document.getElementById('new-officer-unit');
+            const name = nameEl?.value?.trim();
+            if (!name) return;
+            officersList.push({ name, role: roleEl?.value || 'FO', unit: unitEl?.value || 'Capem Punung' });
+            nameEl.value = '';
+            renderOfficersChips();
+            renderAllocationTable();
+            populateFormDropdowns();
+        }
+
+        function removeOfficer(idx) {
+            officersList.splice(idx, 1);
+            renderOfficersChips();
+            renderAllocationTable();
+            populateFormDropdowns();
+        }
+
+        function renderOfficersChips() {
+            const el = document.getElementById('officers-chips-container');
+            if (!el) return;
+            el.innerHTML = officersList.map((o, i) => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs bg-slate-800 border border-amber-400/35 text-amber-200">
+                    <strong>${o.role}</strong> ${o.name}
+                    <button type="button" onclick="removeOfficer(${i})" class="text-rose-300 hover:text-white font-bold">×</button>
+                </span>
+            `).join('');
+        }
+
+        function renderAllocationTable() {
+            const container = document.getElementById('allocation-table-container');
+            if (!container) return;
+            const headCols = PRODUCTS.map(p => `<th class="py-2 px-2 text-right">${p.id}</th>`).join('');
+            const rows = officersList.map(o => {
+                const cells = PRODUCTS.map(p => {
+                    const val = targetAllocations[o.name]?.[p.id] ?? 0;
+                    return `<td class="py-1.5 px-2"><input type="number" step="any" min="0" data-alloc-officer="${o.name}" data-alloc-product="${p.id}" value="${val}" class="w-24 rounded theme-input border px-2 py-1 text-right text-xs"></td>`;
+                }).join('');
+                return `<tr><td class="py-1.5 px-3 font-semibold whitespace-nowrap">${o.name} (${o.role})</td>${cells}</tr>`;
+            }).join('');
+            container.innerHTML = `<table class="w-full text-xs border-collapse"><thead><tr class="bg-slate-900 text-amber-200"><th class="py-2 px-3 text-left">Petugas</th>${headCols}</tr></thead><tbody class="divide-y divide-slate-500/15">${rows}</tbody></table>`;
+        }
+
+        function autoSplitAllocationsEvenly() {
+            if (!officersList.length) return;
+            const nextAlloc = {};
+            officersList.forEach(o => { nextAlloc[o.name] = {}; });
+            PRODUCTS.forEach(p => {
+                const baseVal = Number(document.querySelector(`[data-target-product="${p.id}"]`)?.value ?? targets[p.id] ?? 0);
+                const perOfficer = Math.round(baseVal / officersList.length);
+                officersList.forEach(o => {
+                    nextAlloc[o.name][p.id] = perOfficer;
+                });
+            });
+            targetAllocations = nextAlloc;
+            renderAllocationTable();
+            showToast('Target dibagi rata ke seluruh FO & CS.');
+        }
+
+        function saveTargets(e) {
+            e.preventDefault();
+            document.querySelectorAll('[data-target-product]').forEach(inp => {
+                targets[inp.dataset.targetProduct] = Math.round(Number(inp.value || 0));
+            });
+            const nextAlloc = {};
+            document.querySelectorAll('[data-alloc-officer]').forEach(inp => {
+                const off = inp.dataset.allocOfficer;
+                const prod = inp.dataset.allocProduct;
+                if (!nextAlloc[off]) nextAlloc[off] = {};
+                nextAlloc[off][prod] = Math.round(Number(inp.value || 0));
+            });
+            targetAllocations = nextAlloc;
+            saveData();
+            closeTargetModal();
+            renderAll();
+            showToast('Target & pembagian FO/CS berhasil disimpan.');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            populateFormDropdowns();
+            renderAll();
+            checkSavedAuth();
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
