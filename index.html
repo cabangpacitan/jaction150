@@ -13,28 +13,29 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at 88% 12%, rgba(212, 175, 55, 0.14), transparent 42%),
-                        radial-gradient(circle at 14% 92%, rgba(16, 185, 129, 0.12), transparent 46%),
-                        linear-gradient(135deg, #111110 0%, #171816 55%, #121514 100%);
+            background: radial-gradient(circle at 86% 12%, rgba(52, 211, 153, 0.16), transparent 44%),
+                        radial-gradient(circle at 12% 88%, rgba(16, 185, 129, 0.18), transparent 48%),
+                        radial-gradient(circle at 50% 50%, rgba(6, 95, 70, 0.14), transparent 62%),
+                        linear-gradient(135deg, #062820 0%, #0b3b30 48%, #072d25 100%);
             background-attachment: fixed;
             color: #f8fafc;
         }
         .text-navy-900 { color: #ffffff; }
-        .bg-navy-900 { background-color: #1f201d; }
+        .bg-navy-900 { background-color: #0b3b30; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
         .theme-surface {
-            background: rgba(24, 25, 23, 0.88);
+            background: rgba(9, 46, 37, 0.78);
             backdrop-filter: blur(14px);
-            border-color: rgba(212, 175, 55, 0.24);
-            box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.8);
+            border-color: rgba(52, 211, 153, 0.28);
+            box-shadow: 0 12px 30px -14px rgba(2, 24, 18, 0.72);
         }
         .theme-header {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(110deg, #161614 0%, #23221e 55%, #1b1a16 100%);
+            background: linear-gradient(110deg, rgba(6, 36, 29, 0.96) 0%, rgba(11, 56, 46, 0.94) 55%, rgba(8, 42, 34, 0.96) 100%);
             backdrop-filter: blur(14px);
-            border-color: rgba(212, 175, 55, 0.35);
-            box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.9);
+            border-color: rgba(52, 211, 153, 0.34);
+            box-shadow: 0 8px 26px -10px rgba(2, 24, 18, 0.8);
         }
         .theme-header::after {
             content: "";
@@ -51,46 +52,57 @@
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 95'%3E%3Cpath d='M10 92 C95 76, 178 46, 250 4 C236 32, 214 52, 184 64 Z' fill='%23eab308'/%3E%3Cpath d='M10 92 C112 78, 194 58, 258 32 C238 54, 208 69, 172 78 Z' fill='%23ca8a04'/%3E%3Cpath d='M10 92 C125 84, 202 74, 258 58 C232 74, 196 84, 152 90 Z' fill='%23854d0e'/%3E%3C/svg%3E");
         }
         .theme-input {
-            background-color: rgba(18, 19, 17, 0.94);
-            border-color: rgba(212, 175, 55, 0.3);
-            color: #f8fafc;
-        }
-        .text-navy-900 { color: #ffffff; }
-        .bg-navy-900 { background-color: #102622; }
-        .tabular-nums { font-variant-numeric: tabular-nums; }
-        .theme-surface {
-            background: rgba(11, 24, 26, 0.86);
-            backdrop-filter: blur(14px);
-            border-color: rgba(234, 179, 8, 0.22);
-            box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.75);
-        }
-        .theme-header {
-            background: linear-gradient(180deg, rgba(6, 15, 16, 0.97) 0%, rgba(8, 22, 22, 0.95) 100%);
-            backdrop-filter: blur(14px);
-            border-color: rgba(234, 179, 8, 0.26);
-            box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.85);
-        }
-        .theme-input {
-            background-color: rgba(6, 15, 17, 0.92);
-            border-color: rgba(148, 163, 184, 0.35);
+            background-color: rgba(6, 33, 27, 0.9);
+            border-color: rgba(52, 211, 153, 0.32);
             color: #f8fafc;
         }
         .theme-input:focus {
             outline: none;
-            border-color: #eab308;
-            box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
+            border-color: #34d399;
+            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28);
         }
-        .theme-input::placeholder { color: rgba(148, 163, 184, 0.75); }
+        .theme-input::placeholder { color: rgba(167, 243, 208, 0.55); }
 
-        /* Login Area J-ACTION */
+        /* Login Area J-ACTION (Hijau Zamrud Soft + Efek Gerak) */
+        @keyframes nplBgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes nplOrbFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(28px, -24px, 0) scale(1.08); }
+        }
+        @keyframes nplOrbFloatAlt {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(-24px, 22px, 0) scale(1.1); }
+        }
+        @keyframes nplGridDrift {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(40px, 40px, 0); }
+        }
+
         .login-overlay {
             position: fixed;
             inset: 0;
             z-index: 60;
             overflow-y: auto;
-            background: radial-gradient(circle at 82% 18%, rgba(234, 179, 8, 0.2), transparent 44%),
-                        radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.22), transparent 50%),
-                        linear-gradient(140deg, #0b1917 0%, #102622 50%, #161512 100%);
+            overflow-x: hidden;
+            background: linear-gradient(125deg, #062820 0%, #0b3b30 35%, #0f4c3d 65%, #072d25 100%);
+            background-size: 260% 260%;
+            animation: nplBgShift 14s ease-in-out infinite;
+        }
+        .login-overlay::before {
+            content: "";
+            position: fixed;
+            inset: -40px;
+            pointer-events: none;
+            opacity: 0.12;
+            background-image:
+                linear-gradient(rgba(52, 211, 153, 0.35) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(52, 211, 153, 0.35) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: nplGridDrift 18s linear infinite;
         }
         .login-overlay::after {
             content: "";
@@ -106,99 +118,164 @@
             background-size: contain;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 95'%3E%3Cpath d='M10 92 C95 76, 178 46, 250 4 C236 32, 214 52, 184 64 Z' fill='%23eab308'/%3E%3Cpath d='M10 92 C112 78, 194 58, 258 32 C238 54, 208 69, 172 78 Z' fill='%23ca8a04'/%3E%3Cpath d='M10 92 C125 84, 202 74, 258 58 C232 74, 196 84, 152 90 Z' fill='%23854d0e'/%3E%3C/svg%3E");
         }
+        .login-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(72px);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .login-orb-1 {
+            width: 320px;
+            height: 320px;
+            top: -80px;
+            left: -70px;
+            background: rgba(16, 185, 129, 0.30);
+            animation: nplOrbFloat 11s ease-in-out infinite;
+        }
+        .login-orb-2 {
+            width: 360px;
+            height: 360px;
+            bottom: -100px;
+            right: -60px;
+            background: rgba(234, 179, 8, 0.22);
+            animation: nplOrbFloatAlt 13s ease-in-out infinite;
+        }
         .login-field-box {
-            background: rgba(12, 26, 24, 0.78);
-            border: 1px solid rgba(234, 179, 8, 0.35);
+            background: rgba(6, 33, 27, 0.78);
+            border: 1px solid rgba(52, 211, 153, 0.38);
             backdrop-filter: blur(12px);
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         .login-field-box:focus-within {
-            border-color: #facc15;
-            box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.22);
+            border-color: #eab308;
+            box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
+        }
+        /* Hilangkan background putih bawaan autofill browser pada input login */
+        .login-field-box input:-webkit-autofill,
+        .login-field-box input:-webkit-autofill:hover,
+        .login-field-box input:-webkit-autofill:focus,
+        .login-field-box input:-webkit-autofill:active {
+            -webkit-text-fill-color: #ffffff !important;
+            caret-color: #ffffff;
+            -webkit-box-shadow: 0 0 0 1000px rgba(6, 33, 27, 0.96) inset !important;
+            box-shadow: 0 0 0 1000px rgba(6, 33, 27, 0.96) inset !important;
+            transition: background-color 5000s ease-in-out 0s;
         }
 
-        /* Penyesuaian ekstra untuk layar HP */
-        @media (max-width: 640px) {
-            html, body {
-                overflow-x: hidden;
-                max-width: 100vw;
-            }
-            .theme-header::after {
-                width: 130px;
-                height: 52px;
-                opacity: 0.16;
-            }
-            .login-overlay::after {
-                width: 240px;
-                height: 96px;
-                opacity: 0.16;
-            }
-            .chart-box-main {
-                height: 14rem;
-            }
-            .chart-box-daily {
-                height: 12.5rem;
-            }
-            .sticky-col-mobile {
-                position: static !important;
-            }
+        /* Tingkatkan sensitivitas & respon klik kolom tanggal */
+        input[type="date"] {
+            cursor: pointer;
+            touch-action: manipulation;
+            position: relative;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            filter: invert(0.88) sepia(0.25) saturate(3) hue-rotate(120deg);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator:hover {
+            transform: scale(1.15);
+            opacity: 1;
         }
 
-        @media print {
-            body {
-                background: #ffffff !important;
-                color: #0f172a !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+        /* Efek Gerak Ikon Sayap & Tulisan J-ACTION */
+        @keyframes wingFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.35));
             }
-            .no-print,
-            #target-modal,
-            #toast,
-            #login-overlay {
-                display: none !important;
+            50% {
+                transform: translateY(-3px) rotate(-4deg) scale(1.06);
+                filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.72));
             }
-            .theme-header {
-                position: static !important;
-                background: #161614 !important;
-                color: #ffffff !important;
+        }
+        @keyframes wingWatermarkGlide {
+            0%, 100% {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+                opacity: 0.22;
+                filter: drop-shadow(0 0 8px rgba(234, 179, 8, 0.18));
             }
-            .theme-surface {
-                background: #ffffff !important;
-                color: #0f172a !important;
-                border-color: #cbd5e1 !important;
-                box-shadow: none !important;
-                break-inside: avoid;
+            50% {
+                transform: translate3d(-10px, -8px, 0) rotate(-3deg) scale(1.06);
+                opacity: 0.36;
+                filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.45));
             }
-            .tab-panel {
-                display: block !important;
-                margin-bottom: 18px;
-            }
-            .theme-surface h2,
-            .theme-surface td,
-            .theme-surface th,
-            .theme-surface p {
-                color: #0f172a !important;
-            }
-            .theme-surface thead tr {
-                background: #f1f5f9 !important;
-            }
+        }
+        @keyframes jactionShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .theme-header::after {
+            content: "";
+            position: absolute;
+            right: -12px;
+            bottom: -14px;
+            width: 240px;
+            height: 86px;
+            pointer-events: none;
+            opacity: 0.24;
+            transform-origin: right bottom;
+            animation: wingWatermarkGlide 5.2s ease-in-out infinite;
+            background-repeat: no-repeat;
+            background-position: right bottom;
+            background-size: contain;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 95'%3E%3Cpath d='M10 92 C95 76, 178 46, 250 4 C236 32, 214 52, 184 64 Z' fill='%23eab308'/%3E%3Cpath d='M10 92 C112 78, 194 58, 258 32 C238 54, 208 69, 172 78 Z' fill='%23ca8a04'/%3E%3Cpath d='M10 92 C125 84, 202 74, 258 58 C232 74, 196 84, 152 90 Z' fill='%23854d0e'/%3E%3C/svg%3E");
+        }
+        .login-overlay::after {
+            content: "";
+            position: fixed;
+            right: -28px;
+            bottom: -26px;
+            width: 440px;
+            height: 170px;
+            pointer-events: none;
+            opacity: 0.22;
+            transform-origin: right bottom;
+            animation: wingWatermarkGlide 5.2s ease-in-out infinite;
+            background-repeat: no-repeat;
+            background-position: right bottom;
+            background-size: contain;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 95'%3E%3Cpath d='M10 92 C95 76, 178 46, 250 4 C236 32, 214 52, 184 64 Z' fill='%23eab308'/%3E%3Cpath d='M10 92 C112 78, 194 58, 258 32 C238 54, 208 69, 172 78 Z' fill='%23ca8a04'/%3E%3Cpath d='M10 92 C125 84, 202 74, 258 58 C232 74, 196 84, 152 90 Z' fill='%23854d0e'/%3E%3C/svg%3E");
+        }
+        }
+        .jaction-wing-anim {
+            transform-origin: 20% 80%;
+            animation: wingFloat 2.8s ease-in-out infinite;
+        }
+        .jaction-title-anim {
+            display: inline-flex;
+            align-items: baseline;
+            animation: jactionPulse 3.4s ease-in-out infinite;
+        }
+        .jaction-text-gold {
+            background: linear-gradient(90deg, #facc15 0%, #fef08a 25%, #eab308 50%, #ffffff 68%, #facc15 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: jactionShimmer 3.2s linear infinite;
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
     <!-- Login Area J-ACTION -->
     <div id="login-overlay" class="login-overlay flex items-center justify-center px-4 py-10">
+        <div class="login-orb login-orb-1" aria-hidden="true"></div>
+        <div class="login-orb login-orb-2" aria-hidden="true"></div>
         <div class="relative z-10 w-full max-w-md space-y-6">
             <div class="flex flex-col items-center text-center">
                 <div class="w-16 h-16 rounded-2xl bg-stone-950/95 border border-amber-400/60 flex items-center justify-center shadow-2xl shadow-black/60 mb-4">
-                    <svg class="w-10 h-10" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo J-ACTION">
+                    <svg class="w-10 h-10 jaction-wing-anim" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo J-ACTION">
                         <path d="M6 42 C24 34, 42 20, 58 5 C53 18, 45 26, 35 32 Z" fill="#facc15"/>
                         <path d="M6 42 C28 36, 46 27, 60 17 C53 28, 44 35, 32 39 Z" fill="#eab308"/>
                         <path d="M6 42 C31 40, 48 35, 59 29 C50 37, 39 41, 26 43 Z" fill="#a16207"/>
                     </svg>
                 </div>
-                <h1 class="text-3xl font-extrabold tracking-wide leading-none">
-                    <span class="text-white">J</span><span class="text-amber-400">-ACTION</span>
+                <h1 class="text-3xl font-extrabold tracking-wide leading-none jaction-title-anim">
+                    <span class="text-white">J</span><span class="jaction-text-gold">-ACTION</span>
                 </h1>
                 <p class="text-xs font-semibold tracking-wider uppercase text-amber-300/85 mt-2">
                     Dashboard Aktivitas FO &amp; CS · Version 1
@@ -249,7 +326,7 @@
         <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-stone-950/90 border border-amber-400/50 flex items-center justify-center shadow-lg shadow-black/50 shrink-0">
-                    <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Sayap Emas J-ACTION">
+                    <svg class="w-6 h-6 sm:w-7 sm:h-7 jaction-wing-anim" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Sayap Emas J-ACTION">
                         <path d="M6 42 C24 34, 42 20, 58 5 C53 18, 45 26, 35 32 Z" fill="#facc15"/>
                         <path d="M6 42 C28 36, 46 27, 60 17 C53 28, 44 35, 32 39 Z" fill="#eab308"/>
                         <path d="M6 42 C31 40, 48 35, 59 29 C50 37, 39 41, 26 43 Z" fill="#a16207"/>
@@ -257,8 +334,8 @@
                 </div>
                 <div class="min-w-0">
                     <div class="flex items-baseline gap-2 flex-wrap">
-                        <span class="text-lg sm:text-2xl font-extrabold tracking-wide leading-none">
-                            <span class="text-white">J</span><span class="text-amber-400">-ACTION</span>
+                        <span class="text-lg sm:text-2xl font-extrabold tracking-wide leading-none jaction-title-anim">
+                            <span class="text-white">J</span><span class="jaction-text-gold">-ACTION</span>
                         </span>
                         <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-300/90 sm:border-l sm:border-amber-400/35 sm:pl-2.5">
                             Dashboard Aktivitas FO &amp; CS
@@ -1804,6 +1881,20 @@
             populateFormDropdowns();
             renderAll();
             checkSavedAuth();
+
+            // Tingkatkan sensitivitas kolom tanggal agar kalender langsung muncul saat diklik/disentuh
+            document.querySelectorAll('input[type="date"]').forEach((dateInput) => {
+                const openPickerFast = () => {
+                    try {
+                        if (typeof dateInput.showPicker === 'function') {
+                            dateInput.showPicker();
+                        }
+                    } catch (_) {}
+                };
+                dateInput.addEventListener('click', openPickerFast);
+                dateInput.addEventListener('focus', openPickerFast);
+            });
+
             if (window.lucide) lucide.createIcons();
         });
     </script>
